@@ -35,7 +35,7 @@ The visit counter only runs on the live domain, so local previews don't add visi
 | `src/content/` | Case studies, projects and articles in Markdown |
 | `src/data/` | Work history, skills, headline and links |
 | `src/pages/`, `src/layouts/`, `src/components/` | Page templates |
-| `src/styles/` | Colors, type and shared styles |
+| `src/styles/` | Colors, type and shared styles. Home and Projects use the dark theme; reading pages stay light |
 | `templates/` | Files to copy for new content, with [instructions](templates/README.md) |
 | `docs/` | [Architecture, migration, security and decision records](docs/README.md) |
 

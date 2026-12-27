@@ -5,6 +5,9 @@
   --panel: #f1ebf4;
   --line: #d9cddd;
   --peach: #ffb48f;
+  --lilac: #cdb8f5;
+  --yellow: #f7d774;
+  --mint: #a9dcc3;
   --on-plum: #f6e9f2;
   --on-plum-muted: #d9c0d4;
   --sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
@@ -71,6 +74,19 @@ a:hover {
 
 main:focus {
   outline: none;
+}
+
+/* Showcase pages: Home and Projects */
+.dark {
+  --muted: var(--on-plum-muted);
+  --line: #573765;
+  font-family: var(--sans);
+  color: var(--on-plum);
+  background: var(--ink);
+}
+
+.dark .company {
+  color: var(--peach);
 }
 
 .wrap {

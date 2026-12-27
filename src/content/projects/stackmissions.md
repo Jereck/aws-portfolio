@@ -1,7 +1,8 @@
 ---
 title: StackMissions
-summary: A full-stack SaaS platform I designed, built, and launched for learning APIs by doing. Developers work through guided API lessons and simulated production incidents in the browser.
+summary: A full-stack SaaS platform I designed, built, and launched where developers practice finding and fixing simulated production incidents in the browser, backed by hands-on API lessons.
 technologies: [TypeScript, Next.js, Supabase, Stripe]
+color: peach
 order: 1
 url: https://www.stackmissions.com/
 linkLabel: Visit StackMissions

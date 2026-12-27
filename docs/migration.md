@@ -10,7 +10,7 @@ The work was done on the `modernization` branch. Pushing that branch doesn't dep
 
 Before merging:
 
-- [ ] The final design is chosen.
+- [x] The final design is chosen: dark showcase pages (Home, Projects), light reading pages.
 - [ ] `npm run verify` passes.
 - [ ] The pull request's checks pass on GitHub.
 - [ ] The case study and About text have been read by Jake.

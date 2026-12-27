@@ -47,6 +47,8 @@ const projects = defineCollection({
     technologies: z.array(z.string()),
     order: z.number().default(100),
     draft: z.boolean().default(false),
+    // Band color. An SVG with the same file name as the project is drawn beside the text.
+    color: z.enum(["peach", "lilac", "yellow", "mint"]).default("peach"),
     // Set to false to list a project only on the Projects page.
     home: z.boolean().default(true),
     url: z.url().optional(),

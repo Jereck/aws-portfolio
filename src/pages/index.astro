@@ -1,18 +1,18 @@
 ---
-import Diagram from "../components/Diagram.astro";
-import ProjectRow from "../components/ProjectRow.astro";
+import ProjectBand from "../components/ProjectBand.astro";
 import VisitCount from "../components/VisitCount.astro";
 import { experience } from "../data/experience";
 import { getCaseStudies, getProjects } from "../data/published";
 import { site } from "../data/site";
 import Base from "../layouts/Base.astro";
 
-const studies = await getCaseStudies();
-const featured = studies.find(({ data }) => !data.draft);
-const projects = (await getProjects()).filter(({ data }) => data.home);
+const studies = (await getCaseStudies()).map(({ id }) => id);
+const projects = await getProjects();
+const featured = projects.filter(({ data }) => data.home);
 ---
 
 <Base
+  dark
   title="Jake Reck - Software Engineer, Cloud & Solutions Architecture"
   description="Jake Reck is a software engineer in Orlando, Florida, building cloud-native systems on AWS. See architecture case studies, projects and experience."
 >
@@ -25,21 +25,9 @@ const projects = (await getProjects()).filter(({ data }) => data.home);
     </div>
   </div>
 
-  {featured && (
-    <section class="wrap featured" aria-labelledby="featured">
-      <div class="heading">
-        <h2 id="featured"><a href={`/architecture/${featured.id}/`}>{featured.data.title}</a></h2>
-        <p>{featured.data.summary}</p>
-      </div>
-      {featured.data.diagrams[0] && <Diagram study={featured.id} diagram={featured.data.diagrams[0]} />}
-      <p class="more"><a href={`/architecture/${featured.id}/`}>Read the full case study</a></p>
-    </section>
-  )}
-
-  <section class="wrap" id="projects">
-    <h2>Selected projects</h2>
-    {projects.map((project) => <ProjectRow project={project} studies={studies.map(({ id }) => id)} />)}
-    <p class="more"><a href="/projects/">See all projects</a></p>
+  <section id="projects" aria-label="Selected projects">
+    {featured.map((project) => <ProjectBand project={project} studies={studies} />)}
+    {featured.length < projects.length && <p class="wrap more"><a href="/projects/">See all projects</a></p>}
   </section>
 
   <section class="wrap" id="experience">
@@ -63,52 +51,46 @@ const projects = (await getProjects()).filter(({ data }) => data.home);
 </Base>
 
 <style>
-  .intro {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 2rem clamp(2rem, 6vw, 5rem);
-    align-items: end;
-    padding: clamp(2.5rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 5rem);
-  }
-
   h1 {
-    margin-left: -0.04em;
-    font-size: clamp(4.5rem, 13vw, 10.5rem);
+    margin: clamp(2.5rem, 5vw, 4.5rem) 0 2.5rem -0.04em;
+    font-size: clamp(4rem, 17vw, 14.5rem);
     line-height: 0.84;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.035em;
     color: var(--peach);
   }
 
-  .intro p + p {
-    margin-top: 0.875rem;
+  .intro > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem 4rem;
+    padding-bottom: 6rem;
   }
 
   .headline {
-    font-size: 1.375rem;
-    font-weight: 600;
-    line-height: 1.3;
+    grid-row: span 2;
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
   }
 
-  section {
-    padding-top: clamp(4rem, 8vw, 7rem);
-  }
-
-  .featured {
-    padding-top: clamp(3rem, 6vw, 5rem);
-  }
-
-  .heading {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 1rem clamp(2rem, 6vw, 5rem);
-    align-items: end;
-    margin-bottom: 2.5rem;
+  #experience {
+    padding-top: 6.5rem;
   }
 
   @media (max-width: 760px) {
-    .intro,
-    .heading {
+    .intro > div {
       grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 4rem;
+    }
+
+    .headline {
+      grid-row: auto;
+      margin-bottom: 0.5rem;
+    }
+
+    #experience {
+      padding-top: 4.5rem;
     }
   }
 </style>
