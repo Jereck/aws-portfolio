@@ -1,0 +1,23 @@
+---
+import PageIntro from "../components/PageIntro.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found - Jake Reck" description="This address doesn't match a page on the site." hidden>
+  <PageIntro slot="intro" title="Page not found" summary="This address doesn't match a page on the site. It may have moved, or the link may have a typo." />
+  <p class="wrap links">
+    <a href="/">Go to the home page</a>
+    <a href="/architecture/">See the architecture case studies</a>
+  </p>
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    padding-top: 3rem;
+    font-family: var(--sans);
+    font-weight: 600;
+  }
+</style>

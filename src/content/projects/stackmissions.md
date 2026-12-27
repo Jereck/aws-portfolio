@@ -5,4 +5,5 @@ technologies: [TypeScript, Next.js, Supabase, Stripe]
 order: 1
 url: https://www.stackmissions.com/
 linkLabel: Visit StackMissions
+caseStudy: stackmissions
 ---

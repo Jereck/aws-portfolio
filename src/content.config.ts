@@ -47,6 +47,8 @@ const projects = defineCollection({
     technologies: z.array(z.string()),
     order: z.number().default(100),
     draft: z.boolean().default(false),
+    // Set to false to list a project only on the Projects page.
+    home: z.boolean().default(true),
     url: z.url().optional(),
     linkLabel: z.string().optional(),
     caseStudy: reference("architecture").optional(),

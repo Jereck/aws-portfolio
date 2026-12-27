@@ -1,4 +1,5 @@
 ---
+import PageIntro from "../../components/PageIntro.astro";
 import Status from "../../components/Status.astro";
 import { getCaseStudies } from "../../data/published";
 import Base from "../../layouts/Base.astro";
@@ -10,17 +11,18 @@ const studies = await getCaseStudies();
   title="Architecture case studies - Jake Reck"
   description="Architecture case studies by Jake Reck: the problem, the options, the decision and what was actually built and tested."
 >
-  <div class="intro" slot="intro">
-    <h1>Architecture</h1>
-    <p>Each case study covers the problem, the options I weighed, the decision, and what I built and tested.</p>
-  </div>
+  <PageIntro
+    slot="intro"
+    title="Architecture"
+    summary="Each case study covers the problem, the options I weighed, the decision, and what I built and tested."
+  />
   <div class="wrap">
     <ul>
       {studies.map(({ id, data }) => (
         <li>
           <h2><a href={`/architecture/${id}/`}>{data.title}</a></h2>
           <div>
-            <p>{data.summary}</p>
+            <p>{data.draft && <strong>Draft. </strong>}{data.summary}</p>
             <p class="tech">{data.technologies.join(", ")}</p>
           </div>
           <Status status={data.status} />
@@ -31,24 +33,6 @@ const studies = await getCaseStudies();
 </Base>
 
 <style>
-  .intro {
-    padding: clamp(2rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem);
-  }
-
-  h1 {
-    font-size: clamp(2.75rem, 8vw, 5.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    color: var(--peach);
-  }
-
-  .intro p {
-    max-width: 40rem;
-    margin-top: 1.5rem;
-    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-    line-height: 1.4;
-  }
-
   ul {
     padding: 2rem 0 0;
     list-style: none;

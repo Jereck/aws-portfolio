@@ -7,6 +7,7 @@ export const site = {
 
 export const navigation = [
   { label: "Architecture", href: "/architecture/" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/projects/" },
+  { label: "Experience", href: "/experience/" },
+  { label: "About", href: "/about/" },
 ];

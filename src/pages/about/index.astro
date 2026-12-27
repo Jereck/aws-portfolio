@@ -1,0 +1,42 @@
+---
+import PageIntro from "../../components/PageIntro.astro";
+import { site } from "../../data/site";
+import Base from "../../layouts/Base.astro";
+import "../../styles/prose.css";
+---
+
+<Base
+  title="About - Jake Reck"
+  description="Jake Reck is a software engineer in Orlando, Florida, moving into solutions architecture. Background, interests and approach to design."
+>
+  <PageIntro slot="intro" title="About" summary="I'm a software engineer in Orlando, Florida, moving into solutions architecture." />
+
+  <div class="wrap">
+    <div class="prose">
+      <h2>Background</h2>
+      <p>I started in user research at Microsoft, where I coordinated Xbox studies and built tools to support them. One was a remote research platform that supported a study with more than 200 participants.</p>
+      <p>From there I spent four years consulting on my own. I worked directly with clients to gather requirements, compare options, and build what we agreed on. Today I build .NET microservices and event-driven integrations for a distributed kiosk platform.</p>
+
+      <h2>How I approach architecture</h2>
+      <ul>
+        <li><strong>Start with the problem.</strong> Requirements and constraints come before services and diagrams.</li>
+        <li><strong>Compare real options.</strong> Every choice gives something up, so I write down what and why.</li>
+        <li><strong>Plan for failure.</strong> A design should say what breaks, who notices, and how it recovers.</li>
+        <li><strong>Separate plans from proof.</strong> I label what is proposed, what is built, and what I've tested.</li>
+      </ul>
+
+      <h2>What I'm interested in</h2>
+      <p>Cloud-native applications on AWS, distributed systems, API integration, infrastructure as code, and practical uses of AI agents in engineering work.</p>
+
+      <h2>Where I'm headed</h2>
+      <p>I'm looking for a dedicated Solutions Architect role. My <a href="/architecture/">architecture case studies</a> show how I work through a design. To talk, <a href={site.linkedin}>message me on LinkedIn</a>.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .prose {
+    max-width: 44rem;
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+</style>

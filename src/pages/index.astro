@@ -1,18 +1,20 @@
 ---
 import Diagram from "../components/Diagram.astro";
+import ProjectRow from "../components/ProjectRow.astro";
 import VisitCount from "../components/VisitCount.astro";
 import { experience } from "../data/experience";
 import { getCaseStudies, getProjects } from "../data/published";
 import { site } from "../data/site";
 import Base from "../layouts/Base.astro";
 
-const [featured] = await getCaseStudies();
-const projects = await getProjects();
+const studies = await getCaseStudies();
+const featured = studies.find(({ data }) => !data.draft);
+const projects = (await getProjects()).filter(({ data }) => data.home);
 ---
 
 <Base
   title="Jake Reck - Software Engineer, Cloud & Solutions Architecture"
-  description="Jake Reck is a software engineer in Orlando, Florida, who designs and builds cloud-native systems on AWS. Read his architecture case studies, projects and experience."
+  description="Jake Reck is a software engineer in Orlando, Florida, building cloud-native systems on AWS. See architecture case studies, projects and experience."
 >
   <div class="intro" slot="intro">
     <h1>{site.name}</h1>
@@ -36,16 +38,8 @@ const projects = await getProjects();
 
   <section class="wrap" id="projects">
     <h2>Selected projects</h2>
-    {projects.map(({ data }) => (
-      <article class="row">
-        <h3>{data.title}</h3>
-        <div>
-          <p>{data.summary}</p>
-          <p class="tech">{data.technologies.join(", ")}</p>
-          {data.url && <p><a href={data.url}>{data.linkLabel ?? `Visit ${data.title}`}</a></p>}
-        </div>
-      </article>
-    ))}
+    {projects.map((project) => <ProjectRow project={project} studies={studies.map(({ id }) => id)} />)}
+    <p class="more"><a href="/projects/">See all projects</a></p>
   </section>
 
   <section class="wrap" id="experience">
@@ -53,7 +47,7 @@ const projects = await getProjects();
     {experience.map(({ title, company, dates, overview }) => (
       <article class="row">
         <div>
-          <h3>{title}</h3>
+          <h3 class="row-title">{title}</h3>
           <p class="tech">{dates}</p>
         </div>
         <div>
@@ -62,6 +56,7 @@ const projects = await getProjects();
         </div>
       </article>
     ))}
+    <p class="more"><a href="/experience/">See the full history and skills</a></p>
   </section>
 
   <VisitCount slot="footer" />
@@ -110,37 +105,9 @@ const projects = await getProjects();
     margin-bottom: 2.5rem;
   }
 
-  .more {
-    margin-top: 1.5rem;
-    font-family: var(--sans);
-    font-weight: 600;
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 0.75rem 3rem;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .row p + p {
-    margin-top: 0.75rem;
-  }
-
-  .row h3 + .tech {
-    margin-top: 0.375rem;
-  }
-
-  .company {
-    font-family: var(--sans);
-    font-weight: 600;
-  }
-
   @media (max-width: 760px) {
     .intro,
-    .heading,
-    .row {
+    .heading {
       grid-template-columns: minmax(0, 1fr);
     }
   }

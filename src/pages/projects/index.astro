@@ -1,0 +1,19 @@
+---
+import PageIntro from "../../components/PageIntro.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import { getCaseStudies, getProjects } from "../../data/published";
+import Base from "../../layouts/Base.astro";
+
+const projects = await getProjects();
+const studies = (await getCaseStudies()).map(({ id }) => id);
+---
+
+<Base
+  title="Projects - Jake Reck"
+  description="Software Jake Reck has designed and built, including StackMissions, PetWaSit, a multi-agent workflow and this AWS-hosted portfolio."
+>
+  <PageIntro slot="intro" title="Projects" summary="Products and tools I've designed and built." />
+  <div class="wrap listing">
+    {projects.map((project) => <ProjectRow project={project} studies={studies} heading="h2" />)}
+  </div>
+</Base>

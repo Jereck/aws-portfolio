@@ -5,4 +5,5 @@ technologies: [TypeScript, React Native, Supabase, RevenueCat]
 order: 2
 url: https://petwasit.com/
 linkLabel: Visit PetWaSit
+caseStudy: petwasit
 ---

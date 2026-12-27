@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  /** Case studies that exist in this build, so a link never points at a draft. */
+  studies: string[];
+  heading?: "h2" | "h3";
+}
+const { project, studies, heading: Heading = "h3" } = Astro.props;
+const { data } = project;
+const study = data.caseStudy && studies.includes(data.caseStudy.id) ? data.caseStudy.id : undefined;
+---
+
+<article class="row">
+  <Heading class="row-title">{data.title}</Heading>
+  <div>
+    <p>{data.summary}</p>
+    <p class="tech">{data.technologies.join(", ")}</p>
+    {(data.url || study) && (
+      <p class="links">
+        {data.url && <a href={data.url}>{data.linkLabel ?? `Visit ${data.title}`}</a>}
+        {study && <a href={`/architecture/${study}/`}>Read the case study</a>}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+  }
+</style>

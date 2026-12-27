@@ -10,3 +10,7 @@ export async function getCaseStudies() {
 export async function getProjects() {
   return (await getCollection("projects", visible)).sort((a, b) => a.data.order - b.data.order);
 }
+
+export async function getArticles() {
+  return (await getCollection("articles", visible)).sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+}
