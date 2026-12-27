@@ -1,47 +1,44 @@
-# 🌐 Jake Reck - AWS Portfolio  
+# Jake Reck's portfolio
 
-This is my personal portfolio website, showcasing my projects, experience, and skills in software engineering and cloud architecture. The website is built with **HTML, CSS, and JavaScript** and deployed using **AWS services** for a scalable and serverless architecture.  
+The source for [jakereck.com](https://jakereck.com): architecture case studies, projects and experience. Astro builds it into static files, and AWS serves them.
 
 ```mermaid
 flowchart LR
-    Visitor --> R53[Route 53] --> CF[CloudFront] --> S3[S3 static site]
-    Visitor -- "visitor counter" --> URL[Lambda function URL] --> DDB[(DynamoDB)]
-    GH[GitHub Actions] -- "sync" --> S3
-    GH -- "invalidate cache" --> CF
+    Visitor -- finds the site --> R53[Route 53]
+    Visitor -- loads pages --> CF[CloudFront] --> S3[S3 bucket]
+    Visitor -- counts the visit --> URL[Lambda function URL] --> DDB[(DynamoDB)]
+    GH[GitHub Actions] -- upload --> S3
+    GH -- clear cache --> CF
 ```
 
-## 🚀 Features  
-- **Static Hosting:** Deployed via an **S3 bucket** with **CloudFront** for global content delivery.  
-- **Serverless Visitor Counter:** A Lambda function updates and displays the number of visitors.  
-- **Custom Domain:** Managed with **Route 53**.  
-- **CI/CD Pipeline:** **GitHub Actions** syncs `website/` to S3 and invalidates the CloudFront cache on every push to `main` that changes the site.  
-- **Responsive Design:** Optimized for desktop and mobile viewing.  
+## Run it locally
 
-## 🛠 Technologies Used  
-### **Frontend:**  
-- **HTML5, CSS3, JavaScript**  
-- **Google Fonts (Bricolage Grotesque)**  
+You need Node.js 22.23.4 or newer.
 
-### **Cloud & DevOps:**  
-- **AWS S3** (Static site hosting)  
-- **AWS CloudFront** (CDN for fast delivery)  
-- **AWS Route 53** (Domain management)  
-- **AWS Lambda** (Serverless visitor counter)  
-- **Lambda function URL** (Endpoint the page calls for the visitor count)  
-- **DynamoDB** (Database for visitor count)
-- **GitHub Actions** (CI/CD)  
-
-## 📂 Project Structure  
-
-```plaintext
-📦 aws-portfolio
- ┣ 📂 .github/workflows/
- ┃ ┗ 📜 frontend-cicd.yml   # Deploys website/ to S3 and CloudFront
- ┣ 📂 website/
- ┃ ┣ 📂 assets/images/      # Images
- ┃ ┣ 📜 index.html          # Main HTML structure
- ┃ ┣ 📜 error.html          # Error page
- ┃ ┣ 📜 styles.css          # Styling
- ┃ ┗ 📜 script.js           # Visitor counter
- ┗ 📜 README.md             # Project documentation
+```sh
+npm ci
+npm run dev
 ```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Live preview, including drafts |
+| `npm run verify` | Checks types and content, builds the site and tests internal links |
+| `npm run preview` | Serves the last build, exactly as visitors would get it |
+
+The visit counter only runs on the live domain, so local previews don't add visits.
+
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| `src/content/` | Case studies, projects and articles in Markdown |
+| `src/data/` | Work history, skills, headline and links |
+| `src/pages/`, `src/layouts/`, `src/components/` | Page templates |
+| `src/styles/` | Colors, type and shared styles. Home and Projects use the dark theme; reading pages stay light |
+| `templates/` | Files to copy for new content, with [instructions](templates/README.md) |
+| `docs/` | [Architecture, migration, security and decision records](docs/README.md) |
+
+## Deployment
+
+Pull requests are checked and built. Pushes to `main` are checked, built and **deployed to the live site**. See [docs/architecture.md](docs/architecture.md#deployment).

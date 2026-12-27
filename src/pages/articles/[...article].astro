@@ -1,0 +1,61 @@
+---
+// Builds the list at /articles/ and one page per article.
+// With nothing published, no pages are built at all.
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import PageIntro from "../../components/PageIntro.astro";
+import { getArticles } from "../../data/published";
+import Base from "../../layouts/Base.astro";
+import "../../styles/prose.css";
+
+interface Props {
+  article?: CollectionEntry<"articles">;
+  articles: CollectionEntry<"articles">[];
+}
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  if (!articles.length) return [];
+  return [
+    { params: { article: undefined }, props: { articles } },
+    ...articles.map((article) => ({ params: { article: article.id }, props: { article, articles } })),
+  ];
+}
+
+const { article, articles } = Astro.props;
+const Content = article && (await render(article)).Content;
+const formatDate = (date: Date) => date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+---
+
+{article && Content ? (
+  <Base title={`${article.data.title} - Jake Reck`} description={article.data.summary}>
+    <PageIntro slot="intro" title={article.data.title} summary={article.data.summary}>
+      <p>{article.data.draft && "Draft. "}{formatDate(article.data.published)}</p>
+    </PageIntro>
+    <article class="wrap">
+      <div class="prose"><Content /></div>
+    </article>
+  </Base>
+) : (
+  <Base title="Articles - Jake Reck" description="Technical articles by Jake Reck on cloud architecture and software engineering.">
+    <PageIntro slot="intro" title="Articles" />
+    <div class="wrap listing">
+      {articles.map(({ id, data }) => (
+        <article class="row">
+          <div>
+            <h2 class="row-title"><a href={`/articles/${id}/`}>{data.title}</a></h2>
+            <p class="tech">{formatDate(data.published)}</p>
+          </div>
+          <p>{data.draft && <strong>Draft. </strong>}{data.summary}</p>
+        </article>
+      ))}
+    </div>
+  </Base>
+)}
+
+<style>
+  .prose {
+    max-width: 44rem;
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+</style>

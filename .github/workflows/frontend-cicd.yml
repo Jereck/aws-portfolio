@@ -1,31 +1,87 @@
-name: Upload Frontend
+name: Check and deploy site
 
 on:
+  pull_request:
   push:
     branches:
       - main
-    paths:
-      - 'website/**'
-      - '.github/workflows/frontend-cicd.yml'
+    paths-ignore:
+      - 'docs/**'
+      - 'templates/**'
+      - 'README.md'
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
+  verify:
+    name: Check and build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout code
-        uses: actions/checkout@master
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Check, build and test links
+        run: npm run verify
+
+      - name: Keep the built site for deployment
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # One deploy at a time, and never stop one halfway.
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
+    env:
+      BUCKET: s3://www.jakereck.com
+    steps:
+      - name: Get the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+
+      # To replace these stored keys, see docs/oidc.md.
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4.1.0
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: 'us-east-1'
-      - name: Deploy static website to S3 bucket
-        run: aws s3 sync ./website/ s3://www.jakereck.com --delete
+          aws-region: us-east-1
 
-      - name: Invalidate CloudFront cache
+      # These names change whenever the content does, so browsers can keep them.
+      - name: Upload fingerprinted files
+        run: aws s3 sync dist/_astro "$BUCKET/_astro" --cache-control "public, max-age=31536000, immutable"
+
+      - name: Upload pages and other files
+        run: aws s3 sync dist "$BUCKET" --exclude "_astro/*" --cache-control "public, max-age=0, s-maxage=86400, must-revalidate"
+
+      - name: Clear the CloudFront cache
         run: |
           aws cloudfront create-invalidation \
-          --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
-          --paths "/*"
+            --distribution-id "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"
+
+      - name: Delete files that are no longer part of the site
+        run: aws s3 sync dist "$BUCKET" --delete --size-only

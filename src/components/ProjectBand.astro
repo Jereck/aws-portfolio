@@ -1,0 +1,128 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  /** Case studies that exist in this build, so a link never points at a draft. */
+  studies: string[];
+}
+const { project, studies } = Astro.props;
+const { data } = project;
+const study = data.caseStudy && studies.includes(data.caseStudy.id) ? data.caseStudy.id : undefined;
+
+const art = import.meta.glob<string>("../content/projects/*.svg", { query: "?raw", import: "default", eager: true });
+const drawing = art[`../content/projects/${project.id}.svg`];
+---
+
+<article class="band" style={`--band: var(--${data.color})`}>
+  <div class:list={["wrap", { "has-art": drawing }]}>
+    <div>
+      <h2>{data.title}</h2>
+      <p>{data.summary}</p>
+      <p class="stack">{data.technologies.join(", ")}</p>
+      {(data.url || study) && (
+        <p class="links">
+          {study && <a class="button" href={`/architecture/${study}/`}>Read the case study<span class="hidden">: {data.title}</span></a>}
+          {data.url && <a class:list={{ button: !study }} href={data.url}>{data.linkLabel ?? `Visit ${data.title}`}</a>}
+        </p>
+      )}
+    </div>
+    {drawing && <div class="art" aria-hidden="true" set:html={drawing} />}
+  </div>
+</article>
+
+<style>
+  .band {
+    padding: 4.5rem 0;
+    color: var(--ink);
+    background: var(--band);
+  }
+
+  .has-art {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .band:nth-child(even) .art {
+    order: -1;
+  }
+
+  h2 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    max-width: 48ch;
+  }
+
+  .stack {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.75rem;
+    font-weight: 600;
+  }
+
+  .links a {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  .links .button {
+    padding: 0.75rem 1.375rem;
+    color: #fff;
+    text-decoration: none;
+    background: var(--ink);
+    border-radius: 99px;
+  }
+
+  .links .button:hover {
+    background: #4a2358;
+  }
+
+  .links .button:focus-visible {
+    outline-color: var(--ink);
+    border-radius: 99px;
+  }
+
+  .hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .art :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 760px) {
+    .band {
+      padding: 3.5rem 0;
+    }
+
+    .has-art {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    .band:nth-child(even) .art {
+      order: 0;
+    }
+  }
+</style>

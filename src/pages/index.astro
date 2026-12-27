@@ -1,0 +1,96 @@
+---
+import ProjectBand from "../components/ProjectBand.astro";
+import VisitCount from "../components/VisitCount.astro";
+import { experience } from "../data/experience";
+import { getCaseStudies, getProjects } from "../data/published";
+import { site } from "../data/site";
+import Base from "../layouts/Base.astro";
+
+const studies = (await getCaseStudies()).map(({ id }) => id);
+const projects = await getProjects();
+const featured = projects.filter(({ data }) => data.home);
+---
+
+<Base
+  dark
+  title="Jake Reck - Software Engineer, Cloud & Solutions Architecture"
+  description="Jake Reck is a software engineer in Orlando, Florida, building cloud-native systems on AWS. See architecture case studies, projects and experience."
+>
+  <div class="intro" slot="intro">
+    <h1>{site.name}</h1>
+    <div>
+      <p class="headline">{site.headline}</p>
+      <p>I design and build cloud-native systems on AWS. In over five years of software work I've gathered requirements with clients, weighed the technical options, and shipped the .NET services and integrations that followed.</p>
+      <p>I'm now moving into a dedicated solutions architecture role.</p>
+    </div>
+  </div>
+
+  <section id="projects" aria-label="Selected projects">
+    {featured.map((project) => <ProjectBand project={project} studies={studies} />)}
+    {featured.length < projects.length && <p class="wrap more"><a href="/projects/">See all projects</a></p>}
+  </section>
+
+  <section class="wrap" id="experience">
+    <h2>Experience</h2>
+    {experience.map(({ title, company, dates, overview }) => (
+      <article class="row">
+        <div>
+          <h3 class="row-title">{title}</h3>
+          <p class="tech">{dates}</p>
+        </div>
+        <div>
+          <p class="company">{company}</p>
+          <p>{overview}</p>
+        </div>
+      </article>
+    ))}
+    <p class="more"><a href="/experience/">See the full history and skills</a></p>
+  </section>
+
+  <VisitCount slot="footer" />
+</Base>
+
+<style>
+  h1 {
+    margin: clamp(2.5rem, 5vw, 4.5rem) 0 2.5rem -0.04em;
+    font-size: clamp(4rem, 17vw, 14.5rem);
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    color: var(--peach);
+  }
+
+  .intro > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem 4rem;
+    padding-bottom: 6rem;
+  }
+
+  .headline {
+    grid-row: span 2;
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  #experience {
+    padding-top: 6.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .intro > div {
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 4rem;
+    }
+
+    .headline {
+      grid-row: auto;
+      margin-bottom: 0.5rem;
+    }
+
+    #experience {
+      padding-top: 4.5rem;
+    }
+  }
+</style>

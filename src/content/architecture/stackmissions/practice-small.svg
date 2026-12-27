@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" font-family="'Bricolage Grotesque Variable', system-ui, sans-serif">
+<defs><marker id="arrow-practice-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#27112f"/></marker></defs>
+<path d="M94 64V150" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-practice-small)"/>
+<path d="M255 64V150" fill="none" stroke="#27112f" stroke-width="2" marker-start="url(#arrow-practice-small)" marker-end="url(#arrow-practice-small)"/>
+<path d="M94 204V290" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-practice-small)"/>
+<path d="M255 204V290" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-practice-small)"/>
+<path d="M320 177H350V427H330" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-practice-small)"/>
+<rect x="24" y="10" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="94" y="34" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Developer</text>
+<text x="94" y="51.25" text-anchor="middle" font-size="11.7" fill="#6a5470">browser</text>
+<rect x="180" y="10" width="150" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="255" y="34" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Stripe</text>
+<text x="255" y="51.25" text-anchor="middle" font-size="11.7" fill="#6a5470">payments</text>
+<rect x="24" y="150" width="296" height="54" rx="6" fill="#ffb48f" stroke="#27112f" stroke-width="2"/>
+<text x="172" y="174" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Next.js on Vercel</text>
+<text x="172" y="191.25" text-anchor="middle" font-size="11.7" fill="#27112f">pages and server code</text>
+<rect x="24" y="290" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="94" y="314" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Practice engine</text>
+<text x="94" y="331.25" text-anchor="middle" font-size="11.7" fill="#6a5470">shared simulator</text>
+<rect x="180" y="290" width="150" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="255" y="314" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">PostgreSQL</text>
+<text x="255" y="331.25" text-anchor="middle" font-size="11.7" fill="#6a5470">progress, billing</text>
+<rect x="180" y="400" width="150" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="255" y="424" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Supabase Auth</text>
+<text x="255" y="441.25" text-anchor="middle" font-size="11.7" fill="#6a5470">accounts</text>
+<text x="103" y="112" text-anchor="start" font-size="12" fill="#6a5470">sends actions</text>
+<text x="264" y="112" text-anchor="start" font-size="12" fill="#6a5470">billing events</text>
+<text x="103" y="252" text-anchor="start" font-size="12" fill="#6a5470">replays actions</text>
+<text x="264" y="252" text-anchor="start" font-size="12" fill="#6a5470">saves</text>
+<text x="340" y="376" text-anchor="end" font-size="12" fill="#6a5470">checks identity</text>
+<text x="24" y="366" text-anchor="start" font-size="12" fill="#6a5470">Guests run the engine</text>
+<text x="24" y="382" text-anchor="start" font-size="12" fill="#6a5470">in their browser</text>
+</svg>

@@ -1,0 +1,60 @@
+---
+import PageIntro from "../../components/PageIntro.astro";
+import Status from "../../components/Status.astro";
+import { getCaseStudies } from "../../data/published";
+import Base from "../../layouts/Base.astro";
+
+const studies = await getCaseStudies();
+---
+
+<Base
+  title="Architecture case studies - Jake Reck"
+  description="Architecture case studies by Jake Reck: the problem, the options, the decision and what was actually built and tested."
+>
+  <PageIntro
+    slot="intro"
+    title="Architecture"
+    summary="Each case study covers the problem, the options I weighed, the decision, and what I built and tested."
+  />
+  <div class="wrap">
+    <ul>
+      {studies.map(({ id, data }) => (
+        <li>
+          <h2><a href={`/architecture/${id}/`}>{data.title}</a></h2>
+          <div>
+            <p>{data.draft && <strong>Draft. </strong>}{data.summary}</p>
+            <p class="tech">{data.technologies.join(", ")}</p>
+          </div>
+          <Status status={data.status} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  ul {
+    padding: 2rem 0 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 1rem 3rem;
+    align-items: start;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tech {
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 760px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+  }
+</style>

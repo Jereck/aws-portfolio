@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import badge from "../../assets/aws-certified-cloud-practitioner.png";
+import PageIntro from "../../components/PageIntro.astro";
+import { experience, skills } from "../../data/experience";
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Experience - Jake Reck"
+  description="Jake Reck's professional experience: SeaWorld Parks & Entertainment, independent consulting and Microsoft Xbox Research, plus skills and certification."
+>
+  <PageIntro slot="intro" title="Experience" />
+
+  <div class="wrap listing">
+    {experience.map(({ title, company, dates, details }) => (
+      <article class="row">
+        <div>
+          <h2 class="row-title">{title}</h2>
+          <p class="company">{company}</p>
+          <p class="tech">{dates}</p>
+        </div>
+        <ul>
+          {details.map((detail) => <li>{detail}</li>)}
+        </ul>
+      </article>
+    ))}
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      {skills.map(({ group, items }) => (
+        <div class="row">
+          <h3 class="row-title">{group}</h3>
+          <p>{items}</p>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="certification">
+      <h2 id="certification">Certification</h2>
+      <a class="badge" href="https://www.credly.com/badges/e9f75389-0e55-4961-a6ac-2a435e66d323/public_url">
+        <Image src={badge} alt="" width={96} densities={[1, 2]} />
+        AWS Certified Cloud Practitioner
+      </a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .row-title + .company {
+    margin-top: 0.375rem;
+  }
+
+  .company + .tech {
+    margin-top: 0.25rem;
+  }
+
+  ul {
+    padding-left: 1.25em;
+  }
+
+  li + li {
+    margin-top: 0.625rem;
+  }
+
+  section {
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+</style>

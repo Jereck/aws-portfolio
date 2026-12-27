@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Status from "./Status.astro";
+
+interface Props {
+  study: string;
+  diagram: CollectionEntry<"architecture">["data"]["diagrams"][number];
+}
+const { study, diagram } = Astro.props;
+
+const files = import.meta.glob<string>("../content/architecture/*/*.svg", { query: "?raw", import: "default", eager: true });
+
+function load(file: string) {
+  const svg = files[`../content/architecture/${study}/${file}`];
+  if (!svg) throw new Error(`Diagram not found: src/content/architecture/${study}/${file}`);
+  return svg;
+}
+
+const wide = load(diagram.file);
+const small = diagram.smallFile && load(diagram.smallFile);
+---
+
+<figure>
+  <div class="drawing" role="img" aria-label={`Diagram: ${diagram.title}. ${diagram.description}`}>
+    <div class:list={["wide", { "has-small": small }]} set:html={wide} />
+    {small && <div class="small" set:html={small} />}
+  </div>
+  <figcaption>
+    <p class="title"><strong>{diagram.title}</strong> <Status status={diagram.status} /></p>
+    <p>{diagram.description}</p>
+  </figcaption>
+</figure>
+
+<style>
+  .drawing {
+    padding: clamp(1rem, 3vw, 2.5rem);
+    background: var(--panel);
+    border-radius: 8px;
+  }
+
+  .drawing :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .small {
+    display: none;
+    max-width: 26rem;
+    margin: 0 auto;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    max-width: 46rem;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.375rem;
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+
+  @media (max-width: 700px) {
+    .has-small {
+      display: none;
+    }
+
+    .small {
+      display: block;
+    }
+  }
+</style>

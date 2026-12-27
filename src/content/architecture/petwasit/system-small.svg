@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" font-family="'Bricolage Grotesque Variable', system-ui, sans-serif">
+<defs><marker id="arrow-system-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#27112f"/></marker></defs>
+<path d="M94 64V150" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-system-small)"/>
+<path d="M124 64V104H265V150" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-system-small)"/>
+<path d="M164 37H200" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-system-small)"/>
+<path d="M94 290V204" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-system-small)"/>
+<path d="M94 430V344" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-system-small)"/>
+<rect x="24" y="10" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="94" y="34" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Sitter</text>
+<text x="94" y="51.25" text-anchor="middle" font-size="11.7" fill="#6a5470">iOS app</text>
+<rect x="200" y="10" width="150" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="275" y="34" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">RevenueCat</text>
+<text x="275" y="51.25" text-anchor="middle" font-size="11.7" fill="#6a5470">subscriptions</text>
+<rect x="24" y="150" width="140" height="54" rx="6" fill="#ffb48f" stroke="#27112f" stroke-width="2"/>
+<text x="94" y="174" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">PostgreSQL</text>
+<text x="94" y="191.25" text-anchor="middle" font-size="11.7" fill="#27112f">ownership rules</text>
+<rect x="190" y="150" width="150" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="265" y="174" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Storage</text>
+<text x="265" y="191.25" text-anchor="middle" font-size="11.7" fill="#6a5470">private photos</text>
+<rect x="24" y="290" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="94" y="314" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Edge Function</text>
+<text x="94" y="331.25" text-anchor="middle" font-size="11.7" fill="#6a5470">builds the report</text>
+<rect x="24" y="430" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="94" y="454" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Pet owner</text>
+<text x="94" y="471.25" text-anchor="middle" font-size="11.7" fill="#6a5470">web page</text>
+<text x="84" y="112" text-anchor="end" font-size="12" fill="#6a5470">own records</text>
+<text x="273" y="130" text-anchor="start" font-size="12" fill="#6a5470">photos</text>
+<text x="103" y="252" text-anchor="start" font-size="12" fill="#6a5470">approved fields</text>
+<text x="103" y="392" text-anchor="start" font-size="12" fill="#6a5470">opens a private link</text>
+</svg>
