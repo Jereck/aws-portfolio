@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" font-family="'Bricolage Grotesque Variable', system-ui, sans-serif">
+<defs><marker id="arrow-hosting-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#27112f"/></marker></defs>
+<path d="M160 37H210" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-hosting-small)"/>
+<path d="M85 64V150" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-hosting-small)"/>
+<path d="M135 64V104H280V150" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-hosting-small)"/>
+<path d="M110 204V290" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-hosting-small)"/>
+<path d="M280 204V290" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-hosting-small)"/>
+<path d="M110 430V344" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-hosting-small)"/>
+<path d="M40 457H18V177H40" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-hosting-small)"/>
+<rect x="10" y="10" width="150" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="85.0" y="34.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Visitor</text>
+<text x="85.0" y="51.25" text-anchor="middle" font-size="11.7" fill="#6a5470">browser</text>
+<rect x="210" y="10" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="280.0" y="34.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Route 53</text>
+<text x="280.0" y="51.25" text-anchor="middle" font-size="11.7" fill="#6a5470">DNS</text>
+<rect x="40" y="150" width="140" height="54" rx="6" fill="#ffb48f" stroke="#27112f" stroke-width="2"/>
+<text x="110.0" y="174.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">CloudFront</text>
+<text x="110.0" y="191.25" text-anchor="middle" font-size="11.7" fill="#27112f">HTTPS, caching</text>
+<rect x="210" y="150" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="280.0" y="174.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Lambda</text>
+<text x="280.0" y="191.25" text-anchor="middle" font-size="11.7" fill="#6a5470">function URL</text>
+<rect x="40" y="290" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="110.0" y="314.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">S3 bucket</text>
+<text x="110.0" y="331.25" text-anchor="middle" font-size="11.7" fill="#6a5470">static website</text>
+<rect x="210" y="290" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="280.0" y="314.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">DynamoDB</text>
+<text x="280.0" y="331.25" text-anchor="middle" font-size="11.7" fill="#6a5470">visit total</text>
+<rect x="40" y="430" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="110.0" y="454.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">GitHub Actions</text>
+<text x="110.0" y="471.25" text-anchor="middle" font-size="11.7" fill="#6a5470">builds the site</text>
+<text x="76" y="112" text-anchor="end" font-size="12.0" fill="#6a5470">loads pages</text>
+<text x="288" y="122" text-anchor="start" font-size="12.0" fill="#6a5470">counts</text>
+<text x="288" y="136" text-anchor="start" font-size="12.0" fill="#6a5470">the visit</text>
+<text x="119" y="252" text-anchor="start" font-size="12.0" fill="#6a5470">cache misses</text>
+<text x="288" y="252" text-anchor="start" font-size="12.0" fill="#6a5470">adds one</text>
+<text x="119" y="392" text-anchor="start" font-size="12.0" fill="#6a5470">uploads files</text>
+<text x="28" y="415" text-anchor="start" font-size="12.0" fill="#6a5470">clears cache</text>
+</svg>

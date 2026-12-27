@@ -1,0 +1,19 @@
+<p hidden data-visits></p>
+
+<script>
+  // Each call adds one visit, so only the live site makes it.
+  const COUNTER_URL = "https://fg3foz4liqzdl4kl46jluesp440kwggh.lambda-url.us-east-1.on.aws/";
+  const element = document.querySelector<HTMLElement>("[data-visits]");
+
+  if (element && /(^|\.)jakereck\.com$/.test(location.hostname)) {
+    fetch(COUNTER_URL)
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((value) => {
+        const count = Number(value);
+        if (!Number.isFinite(count)) return;
+        element.textContent = `${count.toLocaleString("en-US")} visits, counted by Lambda and DynamoDB`;
+        element.hidden = false;
+      })
+      .catch((error) => console.error("Visit counter unavailable", error));
+  }
+</script>

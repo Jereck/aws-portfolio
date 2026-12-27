@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 560" font-family="'Bricolage Grotesque Variable', system-ui, sans-serif">
+<defs><marker id="arrow-target-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#27112f"/></marker></defs>
+<path d="M90 64V130" fill="none" stroke="#27112f" stroke-width="2" marker-end="url(#arrow-target-small)"/>
+<path d="M160 157H200" fill="none" stroke="#27112f" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M90 184V254" fill="none" stroke="#27112f" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow-target-small)"/>
+<path d="M90 378V308" fill="none" stroke="#27112f" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow-target-small)"/>
+<path d="M90 496V432" fill="none" stroke="#27112f" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow-target-small)"/>
+<rect x="20" y="10" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="90.0" y="34.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Visitor</text>
+<text x="90.0" y="51.25" text-anchor="middle" font-size="11.7" fill="#6a5470">browser</text>
+<rect x="20" y="130" width="140" height="54" rx="6" fill="#ffb48f" stroke="#27112f" stroke-width="2"/>
+<text x="90.0" y="154.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">CloudFront</text>
+<text x="90.0" y="171.25" text-anchor="middle" font-size="11.7" fill="#27112f">HTTPS, caching</text>
+<rect x="200" y="130" width="150" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="275.0" y="154.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">CF Function</text>
+<text x="275.0" y="171.25" text-anchor="middle" font-size="11.7" fill="#6a5470">index pages, www</text>
+<rect x="20" y="254" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="90.0" y="278.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">Private S3</text>
+<text x="90.0" y="295.25" text-anchor="middle" font-size="11.7" fill="#6a5470">no public access</text>
+<rect x="20" y="378" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="90.0" y="402.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">IAM role</text>
+<text x="90.0" y="419.25" text-anchor="middle" font-size="11.7" fill="#6a5470">this site only</text>
+<rect x="20" y="496" width="140" height="54" rx="6" fill="#fff" stroke="#27112f" stroke-width="2"/>
+<text x="90.0" y="520.0" text-anchor="middle" font-size="15" font-weight="650" fill="#27112f">GitHub Actions</text>
+<text x="90.0" y="537.25" text-anchor="middle" font-size="11.7" fill="#6a5470">main branch</text>
+<text x="100" y="102" text-anchor="start" font-size="12.0" fill="#6a5470">loads pages</text>
+<text x="100" y="224" text-anchor="start" font-size="12.0" fill="#6a5470">signed requests</text>
+<text x="100" y="348" text-anchor="start" font-size="12.0" fill="#6a5470">uploads with temporary credentials</text>
+<text x="100" y="469" text-anchor="start" font-size="12.0" fill="#6a5470">identity token</text>
+</svg>
