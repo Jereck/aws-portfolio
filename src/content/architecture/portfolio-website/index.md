@@ -90,6 +90,12 @@ Each case study declares its status, diagrams and evidence in a fixed format. A 
 
 The counter could have been a reason to add a server. Leaving it as a small browser request keeps the pages cacheable. Visitors without JavaScript aren't counted.
 
+### Deploy only what was tested
+
+Every pull request is checked and built, but only `main` can deploy. The files that go live are the same ones that passed the checks, not a second build.
+
+The [full decision records](https://github.com/Jereck/aws-portfolio/tree/main/docs/adr) are on GitHub.
+
 ## Security
 
 - CloudFront redirects plain HTTP to HTTPS.
@@ -132,5 +138,5 @@ The one fixed AWS hosting charge is the Route 53 hosted zone, at $0.50 a month. 
 
 1. Replace the stored AWS keys with temporary credentials.
 2. Make the bucket private and route all requests through CloudFront.
-3. Add security headers and longer caching for files that never change.
+3. Add security headers.
 4. Define the infrastructure in AWS CDK.
