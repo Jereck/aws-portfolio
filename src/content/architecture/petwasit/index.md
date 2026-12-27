@@ -5,7 +5,6 @@ status: implemented
 updated: 2026-12-27
 technologies: [TypeScript, React Native, Expo, PostgreSQL, Supabase, RevenueCat, GitHub Actions]
 order: 3
-draft: true
 diagrams:
   - file: system.svg
     smallFile: system-small.svg

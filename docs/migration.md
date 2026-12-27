@@ -28,7 +28,7 @@ Right after the deploy finishes:
   aws s3 website s3://www.jakereck.com --index-document index.html --error-document 404.html
   ```
 
-- [ ] These load: `/`, `/architecture/`, `/architecture/portfolio-website/`, `/projects/`, `/experience/`, `/about/`.
+- [ ] These load: `/`, `/architecture/`, `/architecture/portfolio-website/`, `/architecture/stackmissions/`, `/architecture/petwasit/`, `/projects/`, `/experience/`, `/about/`.
 - [ ] `/about` (no final slash) redirects to `/about/`.
 - [ ] A made-up address shows the custom page and returns status 404.
 - [ ] The visit total appears in the home page footer on both `jakereck.com` and `www.jakereck.com`.

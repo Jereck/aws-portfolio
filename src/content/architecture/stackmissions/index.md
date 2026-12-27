@@ -5,7 +5,6 @@ status: implemented
 updated: 2026-12-27
 technologies: [TypeScript, Next.js, React, PostgreSQL, Supabase, Stripe, Vercel, GitHub Actions]
 order: 2
-draft: true
 diagrams:
   - file: practice.svg
     smallFile: practice-small.svg
