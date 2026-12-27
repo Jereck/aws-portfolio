@@ -72,7 +72,7 @@ The visit counter is the only part that runs code per visit. It is separate from
 
 | Option | In its favor | Against it | Decision |
 |---|---|---|---|
-| **Astro** | Markdown content with checked fields, and plain HTML output | Adds a build step and dependencies | Chosen |
+| **Astro** | Markdown content with checked fields, and plain HTML output | Adds a build step and packages to update | Chosen |
 | **Next.js** | I already use it, and it suits interactive apps | Sends React to the browser for pages that don't need it | Rejected |
 | **Hand-written HTML** | No build step and nothing to update | Shared parts get copied into every page | Outgrown |
 
