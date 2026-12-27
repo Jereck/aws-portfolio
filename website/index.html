@@ -3,277 +3,211 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#27112f">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="styles.css" rel="stylesheet" />
-    <script src="script.js" defer></script>
-    <title>Jake Reck - Software Engineer | AWS DevOps Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+    <link href="styles.css?v=2" rel="stylesheet" />
+    <script src="script.js?v=2" defer></script>
+    <title>Jake Reck - Software Engineer &amp; Technical Consultant</title>
+    <meta name="description" content="Jake Reck is a software engineer and technical consultant in Orlando, FL, building cloud-native .NET applications, distributed systems and API integrations on AWS.">
   </head>
   <body>
-    <header>
-      <div class="container header-container">
-        <div class="logo">JR</div>
+    <header class="container">
+      <div class="top">
+        <span>Orlando, Florida</span>
         <nav>
-          <ul>
-            <!-- <li><a href="https://blog.jakereck.com/">Blog</a></li> -->
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Skills</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <section id="hero">
-      <div class="container">
-        <div class="hero-content">
-          <h1>Jake Reck</h1>
-          <h2 class="subtitle">Software Engineer & AWS DevOps Specialist</h2>
-          <p class="location"><span class="location-icon">📍</span> Ocoee, United States</p>
-          <div class="social-links">
-            <a href="https://github.com/Jereck" target="_blank" rel="noopener noreferrer" class="social-btn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-              GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/jake-reck/" target="_blank" rel="noopener noreferrer" class="social-btn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              LinkedIn
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <main>
-      <section id="about" class="section-padding">
-        <div class="container">
-          <div class="section-header">
-            <h2>About Me</h2>
-            <div class="section-line"></div>
-          </div>
-          <div class="about-content">
-            <p>I'm a Software Engineer and AWS DevOps Engineer with experience in building web applications and cloud infrastructure. I specialize in React, TypeScript, and AWS services, creating scalable and efficient solutions for various clients and projects.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="section-padding">
-        <div class="container">
-          <div class="section-header">
-            <h2>Projects</h2>
-            <div class="section-line"></div>
-          </div>
-          <div class="project-grid">
-            <div class="project-item">
-              <div class="project-content">
-                <h3>My Portfolio</h3>
-                <p>
-                  This exact portfolio website is built with HTML, CSS, and JavaScript, showcasing both frontend development and AWS cloud expertise. 
-                  Hosted as a static site in an S3 bucket, it leverages AWS Lambda for visitor tracking, Route 53 for domain management, and CodePipeline for seamless CI/CD integration with GitHub.
-                </p>
-                <div class="technologies">
-                  <span class="tech-tag">HTML</span>
-                  <span class="tech-tag">CSS</span>
-                  <span class="tech-tag">JavaScript</span>
-                  <span class="tech-tag">AWS Lambda</span>
-                  <span class="tech-tag">Route 53</span>
-                </div>
-                <a href="https://github.com/Jereck/aws-portfolio" class="btn" target="_blank">View Repo</a>
-              </div>
-            </div>
-
-            <div class="project-item">
-              <div class="project-content">
-                <h3>BookRECKommender</h3>
-                <p>
-                  Book RECKommender is an AI-powered web app that suggests your next favorite book based on ones you already love. Simply enter a few books you've enjoyed, 
-                  and our system will analyze your preferences and recommend a new title, complete with a personalized explanation and cover image.
-                </p>
-                <div class="technologies">
-                  <span class="tech-tag">Next.js App Router</span>
-                  <span class="tech-tag">Next.js Api Routes</span>
-                  <span class="tech-tag">OpenAI</span>
-                  <span class="tech-tag">PostgreSQL</span>
-                  <span class="tech-tag">Drizzle ORM</span>
-                </div>
-                <a href="https://github.com/Jereck/BookReckommender" class="btn" target="_blank">View Repo</a>
-                <a href="https://book-reckommender.vercel.app/" class="btn" target="_blank">View Project</a>
-              </div>
-            </div>
-
-            <div class="project-item">
-              <div class="project-content">
-                <h3>Tarot Time <span class="wip-badge">WIP</span></h3>
-                <p>
-                  TarotTime is a niche scheduling platform inspired by Calendly, built specifically for Tarot card readers and astrologers. It allows spiritual practitioners to manage their offerings and availability, 
-                  while giving clients an intuitive way to book sessions—automatically synced with Google Calendar.
-                </p>
-                <div class="technologies">
-                  <span class="tech-tag">Next.js</span>
-                  <span class="tech-tag">PostgreSQL (Neon DB)</span>
-                  <span class="tech-tag">Clerk Auth</span>
-                  <span class="tech-tag">Google Calendar API</span>
-                  <span class="tech-tag">Drizzle ORM</span>
-                </div>
-                <a href="https://github.com/Jereck/tarot-time" class="btn" target="_blank">View Repo</a>
-                <a href="https://tarot-time.vercel.app/" class="btn" target="_blank">View Project</a>
-              </div>
-            </div>
-
-            <div class="project-item">
-              <div class="project-content">
-                <h3>Mondo Tactics <span class="wip-badge">WIP</span></h3>
-                <p>
-                  Mondo Tactics is the brain-child of mine and my friends. We wanted to pay homage to the monster raising/battling games we loved growing up while putting a new creative twist on things.
-                  Built in Unity, the game is a 2D monster raising/battling game in a 3D environment with a unique twist on the genre.
-                </p>
-                <div class="technologies">
-                  <span class="tech-tag">Unity</span>
-                  <span class="tech-tag">C#</span>
-                </div>
-                <a href="#" class="btn btn-disabled">Private Project</a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section-padding">
-        <div class="container">
-          <div class="section-header">
-            <h2>Experience</h2>
-            <div class="section-line"></div>
-          </div>
-          <div class="timeline">
-            <div class="experience-item">
-              <div class="experience-header">
-                <h3>Software Engineer</h3>
-                <span class="company">Freelance</span>
-                <span class="date">Jun 2021 - Current</span>
-              </div>
-              <ul class="exp-list">
-                <li>Developed web applications using React, TypeScript, and Next.js, tailored to client needs.</li>
-                <li>Designed APIs and backend systems with Node.js and Express, integrating third-party services.</li>
-                <li>Optimized performance and scalability, leveraging modern CI/CD pipelines for deployment.</li>
-                <li>Collaborated with clients to gather requirements and provide end-to-end software solutions.</li>
-                <li>Maintained and enhanced existing software systems, resolving bugs and adding new features.</li>
-              </ul>
-            </div>
-            
-            <div class="experience-item">
-              <div class="experience-header">
-                <h3>User Research Associate - Tools and Infrastructure</h3>
-                <span class="company">Microsoft (Xbox Research)</span>
-                <span class="date">Feb 2019 - Jun 2021</span>
-              </div>
-              <ul class="exp-list">
-                <li>Developed internal tools using C#, Python, and web technologies to streamline researcher workflows.</li>
-                <li>Automated and improved processes for the Xbox Research team, reducing manual workloads.</li>
-                <li>Ran monthly surveys, managing end-to-end processes, including deployment and data analysis.</li>
-                <li>Established development pipelines for internal tools, from coding to publishing.</li>
-                <li>Trained team members on tools and processes, improving productivity and efficiency.</li>
-              </ul>
-            </div>
-            
-            <div class="experience-item">
-              <div class="experience-header">
-                <h3>User Research Coordinator</h3>
-                <span class="company">Microsoft (Xbox Research)</span>
-                <span class="date">Nov 2018 - Feb 2019</span>
-              </div>
-              <ul class="exp-list">
-                <li>Supported qualitative and quantitative research studies, ensuring high-quality data collection through interviews, surveys, lab studies, telemetry, and dial testing.</li>
-                <li>Maintained proficiency in research tools and processes while upholding confidentiality and privacy regulations for in-development projects.</li>
-                <li>Assisted User Researchers by reviewing and testing surveys, recruiting and scheduling participants, and contributing to post-study activities such as quantitative coding and transcription.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills" class="section-padding">
-        <div class="container">
-          <div class="section-header">
-            <h2>Skills & Certifications</h2>
-            <div class="section-line"></div>
-          </div>
-          
-          <div class="skills-container">
-            <div class="skill-category">
-              <div class="skill-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="skill-icon"><path d="M20 16.7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-2H1a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h3v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7Z"></path><rect width="4" height="4" x="7" y="3" rx="1"></rect><rect width="4" height="4" x="13" y="3" rx="1"></rect></svg>
-                <h3>Cloud & DevOps</h3>
-              </div>
-              <ul class="skill-list">
-                <li>AWS</li>
-                <li>Lambda</li>
-                <li>EC2</li>
-                <li>S3</li>
-                <li>RDS</li>
-                <li>Git</li>
-                <li>GitHub</li>
-                <li>GitHub Actions</li>
-                <li>CI/CD Pipelines</li>
-              </ul>
-            </div>
-            
-            <div class="skill-category">
-              <div class="skill-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="skill-icon"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>
-                <h3>Languages</h3>
-              </div>
-              <ul class="skill-list">
-                <li>JavaScript</li>
-                <li>TypeScript</li>
-                <li>Python</li>
-                <li>C#</li>
-                <li>SQL</li>
-              </ul>
-            </div>
-            
-            <div class="skill-category">
-              <div class="skill-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="skill-icon"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 7h10"></path><path d="M7 12h10"></path><path d="M7 17h10"></path></svg>
-                <h3>Web Technologies</h3>
-              </div>
-              <ul class="skill-list">
-                <li>React</li>
-                <li>Next.js</li>
-                <li>Node.js</li>
-                <li>Express</li>
-                <li>HTML5 & CSS3</li>
-              </ul>
-            </div>
-          </div>
-          
-          <div class="certifications">
-            <h3>Certifications</h3>
-            <div class="cert-container">
-              <a href="https://www.credly.com/badges/e9f75389-0e55-4961-a6ac-2a435e66d323/public_url" target="_blank" class="cert-link">
-                <div class="cert-badge">
-                  <img src="assets/images/aws-certified-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner" />
-                  <span class="cert-name">AWS Certified Cloud Practitioner</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <div id="visitor-count">Visitors: <span id="count-value">Loading...</span></div>
-    <footer>
-      <div class="container">
-        <p>&copy; 2023 Jake Reck. All rights reserved.</p>
-        <div class="footer-links">
-          <a href="#about">About</a>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
-        </div>
+          <a href="https://github.com/Jereck" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/jake-reck/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
       </div>
+      <h1>Jake Reck</h1>
+      <div class="intro">
+        <p class="lead">Software engineer and technical consultant, building cloud-native systems on AWS.</p>
+        <p class="muted">I have 5+ years of experience designing and delivering .NET applications, distributed systems, and API integrations. Right now I build microservices for a distributed kiosk platform.</p>
+      </div>
+    </header>
+
+    <main>
+      <div id="projects">
+        <section class="band band-stackmissions">
+          <div class="container">
+            <div class="band-text">
+              <h2>StackMissions</h2>
+              <p>A full-stack SaaS platform I designed, built, and launched for learning APIs by doing. Developers work through guided API lessons and simulated production incidents in the browser, with authentication, subscription billing, webhooks, and progress tracking behind the scenes.</p>
+              <p class="tech">TypeScript, Next.js, Supabase, Stripe</p>
+              <a href="https://www.stackmissions.com/" class="btn" target="_blank" rel="noopener noreferrer">Visit StackMissions</a>
+            </div>
+            <div class="band-art">
+              <svg viewBox="0 0 480 300" aria-hidden="true">
+              <g fill="#27112f">
+              <rect y="20" width="300" height="26" rx="13" opacity=".25"/>
+              <rect y="68" width="400" height="26" rx="13" opacity=".25"/>
+              <rect y="116" width="350" height="26" rx="13" opacity=".25"/>
+              <rect y="164" width="450" height="42" rx="21"/>
+              <rect y="228" width="260" height="26" rx="13" opacity=".25"/>
+              </g>
+              <g stroke="#ffb48f" stroke-width="5" stroke-linecap="round">
+              <path d="M22 177l16 16M38 177l-16 16"/>
+              </g>
+              <rect x="62" y="179" width="300" height="12" rx="6" fill="#ffb48f"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+        <section class="band band-petwasit">
+          <div class="container">
+            <div class="band-text">
+              <h2>PetWaSit</h2>
+              <p>A published mobile app for pet care professionals. It brings together client management, scheduling, subscription billing, and visit reports with photos that can be shared with pet owners.</p>
+              <p class="tech">TypeScript, React Native, Supabase, RevenueCat</p>
+              <a href="https://petwasit.com/" class="btn" target="_blank" rel="noopener noreferrer">Visit PetWaSit</a>
+            </div>
+            <div class="band-art">
+              <svg viewBox="0 0 480 300" aria-hidden="true">
+              <g fill="#27112f">
+              <path d="M240 142c46 0 88 48 88 88 0 28-22 42-46 42-18 0-26-8-42-8s-24 8-42 8c-24 0-46-14-46-42 0-40 42-88 88-88z"/>
+              <ellipse cx="136" cy="136" rx="28" ry="38" transform="rotate(-24 136 136)"/>
+              <ellipse cx="344" cy="136" rx="28" ry="38" transform="rotate(24 344 136)"/>
+              <ellipse cx="202" cy="74" rx="29" ry="42" transform="rotate(-7 202 74)"/>
+              <ellipse cx="278" cy="74" rx="29" ry="42" transform="rotate(7 278 74)"/>
+              </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+        <section class="band band-aws">
+          <div class="container">
+            <div class="band-text">
+              <h2>AWS Portfolio</h2>
+              <p>This website: static files on S3 behind CloudFront, with Route 53 for DNS and automatic deploys from GitHub Actions. A Lambda function and DynamoDB count each visit: <strong><span id="count-value">…</span> so far</strong>.</p>
+              <p class="tech">S3, CloudFront, Route 53, Lambda, DynamoDB, GitHub Actions</p>
+              <a href="https://github.com/Jereck/aws-portfolio" class="btn" target="_blank" rel="noopener noreferrer">View the code</a>
+            </div>
+            <div class="band-art">
+              <svg viewBox="0 0 480 300" aria-hidden="true">
+              <g fill="#27112f">
+              <path d="M240 158l190 66-190 66L50 224z" opacity=".25"/>
+              <path d="M240 88l190 66-190 66L50 154z" opacity=".5"/>
+              <path d="M240 14l190 66-190 66L50 80z"/>
+              </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+        <section class="band band-workflow">
+          <div class="container">
+            <div class="band-text">
+              <h2>AI-Assisted Workflow Automation</h2>
+              <p>A multi-agent workflow that coordinates specialized agents across research, script development, narration, quality review, and multimedia production, with structured handoffs and validation between stages.</p>
+              <p class="tech">Hermes Agent, multi-agent workflows, AI service APIs</p>
+            </div>
+            <div class="band-art">
+              <svg viewBox="0 0 480 300" aria-hidden="true">
+              <path d="M60 150C130 10 170 10 240 150S350 290 420 150" fill="none" stroke="#27112f" stroke-width="8"/>
+              <g fill="#27112f">
+              <circle cx="60" cy="150" r="38"/>
+              <circle cx="240" cy="150" r="38"/>
+              <circle cx="420" cy="150" r="38"/>
+              </g>
+              <g fill="#a9dcc3">
+              <circle cx="60" cy="150" r="13"/>
+              <circle cx="240" cy="150" r="13"/>
+              <path d="M403 150l12 13 23-26" stroke="#a9dcc3" stroke-width="8" fill="none"/>
+              </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="container">
+        <section id="experience" class="block">
+          <h2>Experience</h2>
+          <article class="row">
+            <div>
+              <h3>Software Engineer</h3>
+              <p class="company">SeaWorld Parks &amp; Entertainment (contract via Integris Group)</p>
+              <p class="muted">Nov 2025 – Present</p>
+            </div>
+            <ul>
+              <li>Design and develop cloud-native .NET microservices for a distributed kiosk platform, including product catalog, configuration, payments, printing, and device monitoring.</li>
+              <li>Participate in architectural discussions, evaluate technical approaches, and recommend technologies and design patterns to address platform requirements.</li>
+              <li>Design and implement event-driven integrations using RabbitMQ and MassTransit to synchronize data across distributed services.</li>
+              <li>Contribute to AWS infrastructure design and deployments using ECS, RDS, API Gateway, load balancing, Docker, AWS CDK, and CI/CD pipelines.</li>
+              <li>Diagnose complex production issues across databases, caching, authentication, cloud infrastructure, and service-to-service communication, working with engineering, operations, and business teams.</li>
+            </ul>
+          </article>
+          <article class="row">
+            <div>
+              <h3>Software Engineer / Consultant</h3>
+              <p class="company">Independent Consulting</p>
+              <p class="muted">Jul 2021 – Nov 2025</p>
+            </div>
+            <ul>
+              <li>Worked directly with clients to gather requirements, assess technical options, and recommend custom solutions aligned with business needs.</li>
+              <li>Designed and delivered production-ready REST APIs and applications using ASP.NET Core and Entity Framework.</li>
+              <li>Reduced client cloud infrastructure costs by more than 20% by migrating monolithic applications to AWS Lambda, EC2, and RDS.</li>
+              <li>Architected secure, scalable infrastructure using Terraform and Docker across multi-service applications.</li>
+              <li>Built a real-time research feedback application that captured participant ratings at regular intervals during live-streamed research sessions.</li>
+            </ul>
+          </article>
+          <article class="row">
+            <div>
+              <h3>User Research Coordinator / User Research Associate</h3>
+              <p class="company">Microsoft (Xbox Research)</p>
+              <p class="muted">Nov 2018 – Jun 2021</p>
+            </div>
+            <ul>
+              <li>Built a remote research platform using C#, Python, Azure SQL, and Next.js that supported a 200+ participant study and saved more than 50 staff hours.</li>
+              <li>Automated research workflows and reporting processes, reducing manual workload by 30%.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section id="skills" class="block">
+          <h2>Skills</h2>
+          <div class="row">
+            <h3>Cloud &amp; DevOps</h3>
+            <p class="muted">AWS, ECS, Lambda, EC2, RDS, API Gateway, CloudFront, AWS CDK, Terraform, Docker, Azure DevOps, CI/CD</p>
+          </div>
+          <div class="row">
+            <h3>Architecture &amp; Integration</h3>
+            <p class="muted">Microservices, Distributed Systems, Event-Driven Architecture, API Integration, Requirements Gathering, Solution Design</p>
+          </div>
+          <div class="row">
+            <h3>Languages</h3>
+            <p class="muted">C#, TypeScript, JavaScript, Python, SQL</p>
+          </div>
+          <div class="row">
+            <h3>Development</h3>
+            <p class="muted">.NET, ASP.NET Core, Entity Framework Core, React, Next.js, REST APIs</p>
+          </div>
+          <div class="row">
+            <h3>Data &amp; Messaging</h3>
+            <p class="muted">PostgreSQL, Azure SQL, RabbitMQ, MassTransit, Redis / Valkey</p>
+          </div>
+          <div class="row">
+            <h3>AI &amp; Automation</h3>
+            <p class="muted">AI Service APIs, AI-Assisted Development, Prompt Engineering, Multi-agent Workflows</p>
+          </div>
+          <div class="row">
+            <h3>Certification</h3>
+            <a href="https://www.credly.com/badges/e9f75389-0e55-4961-a6ac-2a435e66d323/public_url" class="cert" target="_blank" rel="noopener noreferrer">
+              <img src="assets/images/aws-certified-cloud-practitioner.png" alt="" width="80">
+              AWS Certified Cloud Practitioner
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="container">
+      <span>&copy; 2026 Jake Reck</span>
+      <a href="https://www.linkedin.com/in/jake-reck/" target="_blank" rel="noopener noreferrer">Get in touch on LinkedIn</a>
     </footer>
   </body>
 </html>
